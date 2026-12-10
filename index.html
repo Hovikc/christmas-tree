@@ -39,5 +39,452 @@
   </head>
   <body>
     <div id="root"></div>
+  <!-- ===== 信封 · 致程绘君（打字机版） ===== -->
+<div id="letter-root">
+  <div class="letter-env" id="letterEnv" role="button" tabindex="0" aria-label="打开写给程绘君的信">
+    <div class="env-body"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">✦</div>
+    <div class="env-hint">致 程绘君</div>
+  </div>
+
+  <div class="letter-mask" id="letterMask">
+    <div class="letter-paper" id="letterPaper">
+      <button class="letter-close" id="letterClose" aria-label="合上信">✕</button>
+      <div class="letter-wax">❦</div>
+
+      <h2 class="letter-title">致程绘君的一封信</h2>
+      <div class="letter-body" id="letterBody"></div>
+
+      <div class="letter-foot">Merry Christmas · 2026</div>
+    </div>
+    <div class="letter-tip" id="letterTip">轻点信纸 · 立即展开全文</div>
+  </div>
+</div>
+
+<style>
+  #letter-root { font-family: 'Noto Serif SC', 'Playfair Display', serif; }
+
+  /* ---------- 信封 ---------- */
+  .letter-env {
+    position: fixed;
+    left: 26px;
+    bottom: 26px;
+    width: 92px;
+    height: 64px;
+    cursor: pointer;
+    z-index: 2147483100;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .5));
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+    animation: envFloat 4.5s ease-in-out infinite;
+  }
+  .letter-env:hover { transform: translateY(-5px) scale(1.04); }
+  .letter-env:active { transform: translateY(-2px) scale(.98); }
+
+  @keyframes envFloat {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -5px; }
+  }
+
+  .env-body {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #f6e7c8, #e8d3a8 55%, #d9be8c);
+    border: 1px solid rgba(255, 240, 200, .55);
+    box-shadow: inset 0 0 18px rgba(150, 110, 40, .22);
+  }
+  .env-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background:
+      linear-gradient(to bottom right, transparent 49.4%, rgba(170, 130, 60, .35) 49.6%, transparent 50.4%),
+      linear-gradient(to bottom left,  transparent 49.4%, rgba(170, 130, 60, .35) 49.6%, transparent 50.4%);
+  }
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 58%;
+    background: linear-gradient(180deg, #f2dfba, #dcbf8c);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform .5s cubic-bezier(.5, 0, .3, 1);
+    backface-visibility: hidden;
+  }
+  .letter-env.is-opening .env-flap { transform: rotateX(180deg); }
+
+  .env-seal {
+    position: absolute;
+    left: 50%; top: 42%;
+    width: 26px; height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: #ffeec2;
+    background: radial-gradient(circle at 35% 30%, #b8322c, #7c1a17);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .4), inset 0 0 6px rgba(255, 200, 160, .3);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .letter-env.is-opening .env-seal { opacity: 0; transform: scale(.5); }
+
+  .env-hint {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: #ffd98a;
+    opacity: .8;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+    animation: shimmerHint 3.4s ease-in-out infinite;
+  }
+  @keyframes shimmerHint {
+    0%, 100% { opacity: .55; }
+    50%      { opacity: 1; }
+  }
+
+  /* ---------- 遮罩 + 信纸 ---------- */
+  .letter-mask {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(4, 7, 18, .74);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+    z-index: 2147483600;
+  }
+  .letter-mask.is-open { opacity: 1; pointer-events: auto; }
+
+  .letter-paper {
+    position: relative;
+    width: min(560px, 92vw);
+    max-height: min(78vh, 700px);
+    overflow-y: auto;
+    padding: 44px 40px 30px;
+    border-radius: 4px;
+    color: #3a2c17;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .65), transparent 45%),
+      radial-gradient(circle at 82% 88%, rgba(214, 178, 110, .28), transparent 50%),
+      linear-gradient(150deg, #fdf7e7, #f7ecd2 60%, #f1e2c2);
+    border: 1px solid #e0c99a;
+    box-shadow:
+      0 0 0 5px rgba(255, 241, 205, .16),
+      0 34px 90px rgba(0, 0, 0, .62);
+    transform: translateY(26px) scale(.94);
+    opacity: 0;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .4s ease;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(180, 140, 70, .4) transparent;
+  }
+  .letter-mask.is-open .letter-paper {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  .letter-paper::-webkit-scrollbar { width: 4px; }
+  .letter-paper::-webkit-scrollbar-thumb {
+    background: rgba(180, 140, 70, .4);
+    border-radius: 2px;
+  }
+
+  .letter-wax {
+    position: absolute;
+    top: -18px; left: 50%;
+    width: 44px; height: 44px;
+    margin-left: -22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    color: #ffeec2;
+    background: radial-gradient(circle at 35% 30%, #c0392f, #7c1a17);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .45), inset 0 0 8px rgba(255, 200, 160, .35);
+  }
+
+  .letter-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin: -28px -24px 0 0;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(140, 105, 45, .3);
+    background: rgba(255, 250, 235, .85);
+    color: #7a5c24;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .letter-close:hover { background: #fff8e6; transform: rotate(90deg); }
+
+  .letter-title {
+    margin: 6px 0 24px;
+    font-family: 'Playfair Display', 'Noto Serif SC', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: center;
+    color: #6b4d1c;
+  }
+  .letter-title::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: linear-gradient(90deg, transparent, #c9a86a, transparent);
+  }
+
+  /* ---------- 信文 ---------- */
+  .letter-body p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 2;
+    letter-spacing: .03em;
+    min-height: 1em;
+  }
+  .letter-body .lt-salutation { text-indent: 0; }
+  .letter-body .lt-para { text-indent: 2em; text-align: justify; }
+  .letter-body .lt-sign {
+    text-indent: 0;
+    text-align: right;
+    margin-top: 22px;
+    margin-bottom: 4px;
+  }
+  .letter-body .lt-date {
+    text-indent: 0;
+    text-align: right;
+    margin-bottom: 0;
+    color: #7a5c24;
+    font-size: 14px;
+  }
+
+  /* 正在打字的那一行，末尾闪烁光标 */
+  .letter-body p.is-typing::after {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -.12em;
+    background: #8a6a2a;
+    animation: caretBlink .85s step-end infinite;
+  }
+  @keyframes caretBlink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+  }
+
+  .letter-foot {
+    margin-top: 30px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: .18em;
+    color: #b08d55;
+  }
+
+  /* 打字提示 */
+  .letter-tip {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    font-size: 12px;
+    letter-spacing: .1em;
+    color: rgba(255, 231, 179, .8);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+  }
+  .letter-tip.is-show {
+    opacity: 1;
+    animation: tipPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes tipPulse {
+    0%, 100% { opacity: .5; }
+    50%      { opacity: 1; }
+  }
+
+  @media (max-width: 520px) {
+    .letter-env { left: 14px; bottom: 14px; width: 74px; height: 52px; }
+    .env-seal { width: 21px; height: 21px; margin: -10px 0 0 -10px; font-size: 10px; }
+    .env-hint { font-size: 10.5px; top: calc(100% + 8px); }
+    .letter-paper { padding: 38px 24px 26px; max-height: 80vh; }
+    .letter-title { font-size: 20px; }
+    .letter-body p { font-size: 13.6px; line-height: 1.95; }
+    .letter-wax { width: 38px; height: 38px; margin-left: -19px; top: -16px; font-size: 15px; }
+    .letter-tip { bottom: 16px; font-size: 11px; }
+  }
+</style>
+
+<script>
+(function () {
+  var root   = document.getElementById('letter-root');
+  var env    = document.getElementById('letterEnv');
+  var mask   = document.getElementById('letterMask');
+  var paper  = document.getElementById('letterPaper');
+  var bodyEl = document.getElementById('letterBody');
+  var closeB = document.getElementById('letterClose');
+  var tipEl  = document.getElementById('letterTip');
+
+  /* ===== 信的内容：改这里就行 ===== */
+  var LETTER = [
+    { type: 'salutation', text: '亲爱的绘君：' },
+    { type: 'para', text: '圣诞快乐。' },
+    { type: 'para', text: '之前的我总是一个人，看着街上灯火阑珊，看着雪花飘落，不禁感叹我好孤单。可是自从你的出现，使我的生活增添了一笔浓重的色彩，而现在出现街上同一种场景看完之后脑子里浮现的却是你的脸——你在的时候，连空气都是暖的，比任何彩灯都亮。' },
+    { type: 'para', text: '我想永远陪着你，做你冬天里的暖炉，夏天里的冰西瓜，春天和秋天就做那个陪你散步的人。一年四季，循环往复，不嫌烦，也不走。' },
+    { type: 'para', text: '绘君，圣诞快乐。愿你今晚的梦里有一颗很亮很亮的星星，就像你在我眼里那样。' },
+    { type: 'sign', text: '永远爱你的' },
+    { type: 'sign', text: '何佩峰' },
+    { type: 'date', text: '2026年圣诞节' }
+  ];
+  /* ===== 信的内容结束 ===== */
+
+  var isOpen = false;
+  var typing = false;
+  var typingToken = 0;
+
+  function sleep(ms) {
+    return new Promise(function (r) { setTimeout(r, ms); });
+  }
+
+  /* 标点处稍作停顿，读起来更像手写 */
+  function delayOf(ch) {
+    if ('，、；：'.indexOf(ch) > -1) return 150;
+    if ('。！？'.indexOf(ch) > -1) return 280;
+    if (ch === '—') return 80;
+    return 26;
+  }
+
+  function autoScroll() {
+    paper.scrollTop = paper.scrollHeight;
+  }
+
+  function buildLetter() {
+    bodyEl.innerHTML = '';
+    return LETTER.map(function (item) {
+      var p = document.createElement('p');
+      p.className = 'lt-' + item.type;
+      p.dataset.full = item.text;
+      bodyEl.appendChild(p);
+      return p;
+    });
+  }
+
+  async function typeAll() {
+    var token = ++typingToken;
+    typing = true;
+    tipEl.classList.add('is-show');
+
+    var els = buildLetter();
+    paper.scrollTop = 0;
+    await sleep(320);                 /* 等信纸展开动画 */
+
+    for (var i = 0; i < els.length; i++) {
+      if (token !== typingToken) return;
+      var el = els[i];
+      var text = el.dataset.full;
+      el.classList.add('is-typing');
+
+      for (var j = 0; j < text.length; j++) {
+        if (token !== typingToken) return;
+        el.textContent += text.charAt(j);
+        autoScroll();
+        await sleep(delayOf(text.charAt(j)));
+      }
+
+      el.classList.remove('is-typing');
+      await sleep(150);
+    }
+
+    if (token !== typingToken) return;
+    typing = false;
+    tipEl.classList.remove('is-show');
+  }
+
+  /* 跳过打字，直接显示全文 */
+  function skipTyping() {
+    if (!typing) return;
+    typing = false;
+    typingToken++;
+    var ps = bodyEl.querySelectorAll('p');
+    for (var i = 0; i < ps.length; i++) {
+      ps[i].textContent = ps[i].dataset.full;
+      ps[i].classList.remove('is-typing');
+    }
+    autoScroll();
+    tipEl.classList.remove('is-show');
+  }
+
+  function openLetter() {
+    if (isOpen) return;
+    isOpen = true;
+    env.classList.add('is-opening');
+    setTimeout(function () {
+      mask.classList.add('is-open');
+      typeAll();
+    }, 220);
+  }
+
+  function closeLetter() {
+    if (!isOpen) return;
+    isOpen = false;
+    typing = false;
+    typingToken++;                 /* 打断正在进行的打字 */
+    mask.classList.remove('is-open');
+    tipEl.classList.remove('is-show');
+    setTimeout(function () {
+      env.classList.remove('is-opening');
+      paper.scrollTop = 0;
+    }, 340);
+  }
+
+  /* 阻止事件冒泡到原页面（避免打字时圣诞树跟着转） */
+  ['pointerdown','pointermove','pointerup','click','dblclick','wheel','touchstart','touchmove']
+    .forEach(function (t) {
+      root.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+
+  env.addEventListener('click', openLetter);
+  env.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+  });
+
+  closeB.addEventListener('click', closeLetter);
+
+  /* 点信纸 = 跳过打字 */
+  paper.addEventListener('click', function (e) {
+    if (e.target.closest('.letter-close')) return;
+    skipTyping();
+  });
+
+  /* 点遮罩空白处关闭 */
+  mask.addEventListener('click', function (e) {
+    if (e.target === mask) closeLetter();
+  });
+
+  /* ESC 关闭 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) closeLetter();
+  });
+})();
+</script>
+<!-- ===== 信封结束 ===== -->
   </body>
 </html>
